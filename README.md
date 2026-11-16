@@ -1,12 +1,12 @@
 # PyTestFramework
 
-基于 **Pytest + Requests + Playwright + Allure** 的接口 / UI 自动化测试框架。按 **Application → Domain → Service** 三层组织，支持接口封装、数据驱动、占位符造数、造数工厂、多环境配置与 Jenkins 持续集成。
+基于 **Pytest + Requests + Playwright + Allure** 的接口 / UI 自动化测试框架。按 **testCases → Domain → Service** 三层组织，支持接口封装、数据驱动、占位符造数、造数工厂、多环境配置与 Jenkins 持续集成。
 
 ## 特性
 
 - **API + UI 统一工程**：同一套配置、日志、断言与报告体系
 - **接口封装**：`domain/assets/api/<项目>/api_info` 存 YAML 契约；`function/*.py` 封装单接口，底层用 `HttpClient.send`
-- **业务层编排**：`domain/business` 串联多接口与可选 DB，暴露场景方法供工厂与用例复用；断言写在 `application/testCases`
+- **业务层编排**：`domain/business` 串联多接口与可选 DB，暴露场景方法供工厂与用例复用；断言写在 `testCases`
 - **数据驱动**：支持 YAML / JSON / Excel，配合 `@pytest.mark.parametrize`；加载时自动解析占位符
 - **造数工厂**：API 造数 + 可选 MySQL DB 造数；数据文件可用 `{{...}}` / `@{...}` / `${...}` 动态取值
 - **Allure 报告**：请求/响应自动附件，UI 失败自动截图
@@ -31,24 +31,23 @@
 
 ```text
 PyTestFramework/
-├── application/                # 应用层：用例入口 + 前置造数
-│   ├── testCases/              # 用例（唯一入口）+ 断言 + 用例数据
-│   │   ├── api/<项目>/         # API 用例 + data/
-│   │   ├── ui/<项目>/          # UI 用例 + data/
-│   │   └── conftest.py         # 注册 fixtures / hooks
-│   └── datafactory/            # 造数工厂
-│       ├── api/<项目>/         # 接口造数（如 user_factory.py）
-│       ├── db/                 # 数据库造数（如 user_db_factory.py）
-│       └── ui/<项目>/          # UI 造数占位（按需扩展）
-├── domain/                     # 领域层：被测系统抽象 + 场景编排
+├── testCases/                  # 用例层：唯一入口 + 断言 + 用例数据
+│   ├── api/<项目>/             # API 用例 + data/
+│   ├── ui/<项目>/              # UI 用例 + data/
+│   └── conftest.py             # 注册 fixtures / hooks
+├── domain/                     # 领域层：被测系统抽象 + 场景编排 + 造数
 │   ├── assets/                 # 测试资产（不写业务逻辑）
 │   │   ├── api/<项目>/
 │   │   │   ├── api_info/       # 接口 YAML 契约（如 LoginView.yaml）
 │   │   │   └── function/       # 单接口 Python 封装（如 login_view.py）
 │   │   └── ui/<项目>/          # 页面元素定位 YAML（按页面命名，如 login.yaml）
-│   └── business/               # 业务层（多接口/DB 场景编排；无断言、无单接口透传）
-│       ├── api/<项目>/         # 如 user_biz.py（场景方法）
-│       └── ui/<项目>/          # 如 login_biz.py（页面操作流程）
+│   ├── business/               # 业务层（多接口/DB 场景编排；无断言、无单接口透传）
+│   │   ├── api/<项目>/         # 如 user_biz.py（场景方法）
+│   │   └── ui/<项目>/          # 如 login_biz.py（页面操作流程）
+│   └── datafactory/            # 造数工厂
+│       ├── api/<项目>/         # 接口造数（如 user_factory.py）
+│       ├── db/                 # 数据库造数（如 user_db_factory.py）
+│       └── ui/<项目>/          # UI 造数占位（按需扩展）
 ├── service/                    # 服务层：与业务无关的自动化核心能力
 │   ├── assert_utils/           # 断言工具
 │   ├── config/                 # 环境配置加载 + dev/test/prod.yaml
@@ -71,12 +70,12 @@ PyTestFramework/
 
 | 层级 | 目录 | 职责 |
 |------|------|------|
-| **Application** | `application/testCases`、`application/datafactory` | 用例入口、断言、用例数据、前置造数 |
-| **Domain** | `domain/assets`、`domain/business` | 接口/页面原子能力 + 场景编排（无断言） |
+| **testCases** | `testCases` | 用例入口、断言、用例数据 |
+| **Domain** | `domain/assets`、`domain/business`、`domain/datafactory` | 接口/页面原子能力 + 场景编排 + 前置造数（无断言） |
 | **Service** | `service/*` | HttpClient、UI、DB、配置、断言、fixtures、hooks 等框架能力 |
 
-Domain 层内仍保持上下关系：`business → assets → service`。  
-Application 可调用 Domain，也可直接使用 Service 的通用工具（断言、DDT、日志等）。
+Domain 层内仍保持上下关系：`datafactory → business → assets → service`。  
+testCases 可调用 Domain，也可直接使用 Service 的通用工具（断言、DDT、日志等）。
 
 | 组件 | 职责 | 示例 |
 |------|------|------|
@@ -85,15 +84,15 @@ Application 可调用 Domain，也可直接使用 Service 的通用工具（断�
 | `domain/assets/ui` | 页面元素定位 | `ui/AITF/login.yaml` |
 | `HttpClient.send` | 直传 method/url 发请求 | `client.send("POST", "/api/auth/login/", ...)` |
 | `domain/business` | 多接口串联 / 可选 DB 的场景编排（不含断言） | `create_user(...)` |
-| `application/datafactory` | 前置造数（单接口直调或复用 business） | `user_factory.create_user()` |
-| `application/testCases` | 调接口封装 / business + 断言 | `test_user.py`、`test_login_page.py` |
+| `domain/datafactory` | 前置造数（单接口直调或复用 business） | `user_factory.create_user()` |
+| `testCases` | 调接口封装 / business + 断言 | `test_user.py`、`test_login_page.py` |
 | `service`（含 `execution`） | 框架能力，一般不改业务代码 | HttpClient、fixtures、hooks |
 
 ```text
-application/testCases ──┬── api/*.py  → domain assets function / Business.scenario(...)
-                        └── ui/*.py   → Business UI + 断言
-application/datafactory ──┬── 简单造数 → domain assets function
-                          └── 复杂前置 → Business.scenario(...)
+testCases ──────────┬── api/*.py  → domain assets function / Business.scenario(...)
+                    └── ui/*.py   → Business UI + 断言
+domain/datafactory ─┬── 简单造数 → domain assets function
+                    └── 复杂前置 → Business.scenario(...)
 domain/business ─────────────────→ domain assets function + DatabaseClient
 service/HttpClient ──────────────→ send(method, url, ...) → ApiResponse
 ```
@@ -152,9 +151,9 @@ pytest -m ui
 pytest -m smoke
 
 # 指定文件或目录
-pytest application/testCases/api/AITF
-pytest application/testCases/api/AITF/test_user.py
-pytest application/testCases/ui/AITF/test_login_page.py
+pytest testCases/api/AITF
+pytest testCases/api/AITF/test_user.py
+pytest testCases/ui/AITF/test_login_page.py
 
 # 并行（需 pytest-xdist）
 pytest -n auto -m api
@@ -182,7 +181,7 @@ allure open reports/allure-report
 
 ## 配置说明
 
-配置按「运行环境 × 项目」组织：先用 `ENV` 选择 `service/config/{ENV}.yaml`，再按用例路径中的项目名（如 `application/testCases/api/AITF/...` → `AITF`）加载 `projects.<项目>`，并与 `defaults` 深度合并。
+配置按「运行环境 × 项目」组织：先用 `ENV` 选择 `service/config/{ENV}.yaml`，再按用例路径中的项目名（如 `testCases/api/AITF/...` → `AITF`）加载 `projects.<项目>`，并与 `defaults` 深度合并。
 
 `service/config/test.yaml` 示例：
 
@@ -254,7 +253,7 @@ projects:
 | `notify.report_url` | 报告链接（写入通知正文） |
 
 新增项目时：在 `projects` 下增加同名段，并保持目录约定  
-`application/testCases/api|<ui>/<项目>/`、`domain/assets/.../<项目>/`、`domain/business/api|<ui>/<项目>/`。
+`testCases/api|<ui>/<项目>/`、`domain/assets/.../<项目>/`、`domain/business/api|<ui>/<项目>/`、`domain/datafactory/.../<项目>/`。
 
 可选环境变量：
 
@@ -269,7 +268,7 @@ projects:
 
 ## 编写 API 用例
 
-用例写在 `application/testCases/api/<项目>/test_*.py`，通过 `domain/assets` 接口封装或 `domain/business` 编排，断言写在用例里；数据文件放同级 `data/`。
+用例写在 `testCases/api/<项目>/test_*.py`，通过 `domain/assets` 接口封装或 `domain/business` 编排，断言写在用例里；数据文件放同级 `data/`。
 
 ### 1. 接口契约与封装
 
@@ -313,7 +312,7 @@ def create_user(account: str, username: str, email: str, password: str):
 
 ### 3. 用例 + 数据驱动
 
-用例文件：`application/testCases/api/<项目>/test_*.py`  
+用例文件：`testCases/api/<项目>/test_*.py`  
 数据文件：放在同级 `data/` 下（如 `data/user.yaml`），`parametrize_data` 只需传文件名。
 
 ```python
@@ -327,7 +326,7 @@ def test_user_add(case):
     AssertUtils.status_code(resp, case["assert"]["status_code"])
 ```
 
-`application/testCases/api`、`application/testCases/ui` 下的用例会自动打上 `pytest.mark.api` / `pytest.mark.ui`，以及 Allure Feature `API` / `UI`，用例里不必再写。
+`testCases/api`、`testCases/ui` 下的用例会自动打上 `pytest.mark.api` / `pytest.mark.ui`，以及 Allure Feature `API` / `UI`，用例里不必再写。
 
 内置 fixture：
 
@@ -376,7 +375,7 @@ finally:
 
 ### 3. 用例
 
-`application/testCases/ui/conftest.py` 会自动：打 `ui` 标记、Allure Feature=`UI`，并在每条用例前 `page.goto(ui_base_url)`。
+`testCases/ui/conftest.py` 会自动：打 `ui` 标记、Allure Feature=`UI`，并在每条用例前 `page.goto(ui_base_url)`。
 
 ```python
 from domain.business.ui.AITF.login_biz import LoginBiz
@@ -392,7 +391,7 @@ def test_login_page(page, case):
         AssertUtils.equal(page.url, case["expect"])
 ```
 
-数据文件放在用例同级 `data/`（如 `application/testCases/ui/AITF/data/login_cases.yaml`）。
+数据文件放在用例同级 `data/`（如 `testCases/ui/AITF/data/login_cases.yaml`）。
 
 内置 UI fixture：
 
@@ -413,19 +412,19 @@ def test_login_page(page, case):
 - `.json`：同上
 - `.xlsx` / `.xls`：首行为表头，返回 `list[dict]`
 
-路径约定：只传文件名时，自动加载**调用方用例同级** `data/<文件名>`（如 `application/testCases/api/AITF/data/user.yaml`、`application/testCases/ui/AITF/data/login_cases.yaml`）。仍兼容绝对路径，以及相对项目根 / `application/testCases/` 的路径。
+路径约定：只传文件名时，自动加载**调用方用例同级** `data/<文件名>`（如 `testCases/api/AITF/data/user.yaml`、`testCases/ui/AITF/data/login_cases.yaml`）。仍兼容绝对路径，以及相对项目根 / `testCases/` 的路径。
 
 加载后自动解析占位符（`service/data_driver/placeholder.py`）：
 
 | 写法 | 含义 | 示例 |
 |------|------|------|
 | `{{name}}` / `{{name(...)}}` | 调用 `service.utils.random_generator` 同名方法（无参可省略 `()`） | `{{generate_email}}`、`{{generate_string(prefix='user_')}}` |
-| `@{path}` / `@{path()}` | 调用 `application.datafactory` 下对应路径方法 | `@{api.AITF.create_user}` |
+| `@{path}` / `@{path()}` | 调用 `domain.datafactory` 下对应路径方法 | `@{api.AITF.create_user}` |
 | `${key}` | 读取当前项目 `global_var` | `${user}` |
 
 常用随机方法：`generate_string`、`generate_email`、`generate_chinese_name`、`generate_english_name`、`generate_phone`、`generate_id_card`、`generate_integer`、`generate_date`、`generate_today`、`generate_timestamp`。
 
-YAML 示例（见 `application/testCases/api/AITF/data/user.yaml`）：
+YAML 示例（见 `testCases/api/AITF/data/user.yaml`）：
 
 ```yaml
 cases:
@@ -440,15 +439,15 @@ cases:
 
 ## 造数工厂
 
-API 造数放在 `application/datafactory/api/<项目>/`；DB 造数放在 `application/datafactory/db/`。简单造数可直调 `domain/assets`；复杂前置优先复用 `domain/business`。
+API 造数放在 `domain/datafactory/api/<项目>/`；DB 造数放在 `domain/datafactory/db/`。简单造数可直调 `domain/assets`；复杂前置优先复用 `domain/business`。
 
 ```python
-# fixture user_factory 返回 application.datafactory.api.AITF.user_factory 模块
+# fixture user_factory 返回 domain.datafactory.api.AITF.user_factory 模块
 token = user_factory.get_admin_token()
 body = user_factory.create_user()   # 内部复用 business.create_user + 随机账号
 
 # DB 造数（需 projects.<项目>.db.enabled=true）
-from application.datafactory.db.user_db_factory import UserDbFactory
+from domain.datafactory.db.user_db_factory import UserDbFactory
 
 db_factory = UserDbFactory(db)
 db_factory.insert_user(name="db_user", email="a@b.com")
@@ -475,7 +474,7 @@ logger.info("自定义日志")
 
 ## Pytest 标记
 
-在 `pytest.ini` 中声明；插件通过 `application/testCases/conftest.py` 的 `pytest_plugins` 注册。
+在 `pytest.ini` 中声明；插件通过 `testCases/conftest.py` 的 `pytest_plugins` 注册。
 
 | 标记 | 含义 |
 |------|------|
@@ -544,9 +543,9 @@ pytest -m api
 1. `domain/assets/api/FOO/api_info/*.yaml` — 写接口契约
 2. `domain/assets/api/FOO/function/*.py` — 写单接口封装
 3. `domain/business/api/FOO/*_biz.py` — 只写需要串联的场景方法
-4. `application/datafactory/api/FOO/*_factory.py` — 按需造数（可复用 business）
-5. `application/testCases/api/FOO/test_*.py` + `data/*.yaml` — 写用例与数据
-6. UI 同理：`domain/assets/ui/FOO/*.yaml` → `domain/business/ui/FOO` → `application/testCases/ui/FOO`
+4. `domain/datafactory/api/FOO/*_factory.py` — 按需造数（可复用 business）
+5. `testCases/api/FOO/test_*.py` + `data/*.yaml` — 写用例与数据
+6. UI 同理：`domain/assets/ui/FOO/*.yaml` → `domain/business/ui/FOO` → `testCases/ui/FOO`
 7. 在 `service/config/*.yaml` 的 `projects` 下增加 `FOO` 配置段
 
 保持用例薄、场景可复用、接口封装与编排分离，便于多项目并行维护。
@@ -557,6 +556,6 @@ pytest -m api
 
 - **配置**：`service/config/test.yaml` 默认指向本地 API（`http://127.0.0.1:8000/`）与 UI（`http://127.0.0.1:5173/`）
 - **契约 / 封装**：`domain/assets/api/AITF/api_info/` + `function/`（如 `LoginView`、`UserViewSet`）
-- **API 用例**：`application/testCases/api/AITF/test_user.py` + `data/user.yaml`（含占位符造数）
-- **场景 / 造数**：`domain/business/api/AITF/user_biz.py`、`application/datafactory/api/AITF/user_factory.py`、`application/datafactory/db/user_db_factory.py`
+- **API 用例**：`testCases/api/AITF/test_user.py` + `data/user.yaml`（含占位符造数）
+- **场景 / 造数**：`domain/business/api/AITF/user_biz.py`、`domain/datafactory/api/AITF/user_factory.py`、`domain/datafactory/db/user_db_factory.py`
 - **UI**：`domain/assets/ui/AITF/login.yaml` + `LoginBiz` + `test_login_page.py` + `data/login_cases.yaml`；需本地 UI 服务可用

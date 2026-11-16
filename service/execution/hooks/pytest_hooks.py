@@ -9,7 +9,7 @@ import pytest
 
 from service.utils.path_util import PROJECT_ROOT, ensure_dir
 
-_TESTCASES_ROOT = PROJECT_ROOT / "application" / "testCases"
+_TESTCASES_ROOT = PROJECT_ROOT / "testCases"
 
 
 @pytest.hookimpl(tryfirst=True)
@@ -39,8 +39,8 @@ def _under(path: Path, root: Path) -> bool:
 def pytest_ignore_collect(collection_path: Path, config: pytest.Config) -> bool | None:
     """按 -m 在收集阶段跳过无关目录，避免 deselected 进入会话/报表统计。
 
-    例如 ``pytest -m api`` 不收集 ``application/testCases/ui``；
-    ``pytest -m ui`` 不收集 ``application/testCases/api``。
+    例如 ``pytest -m api`` 不收集 ``testCases/ui``；
+    ``pytest -m ui`` 不收集 ``testCases/api``。
     """
     markexpr = (config.getoption("markexpr") or "").strip().lower()
     if not markexpr:
@@ -89,7 +89,7 @@ def pytest_runtest_makereport(item, call):  # noqa: ARG001
 def pytest_terminal_summary(terminalreporter, exitstatus, config):  # noqa: ARG001
     """Push WeCom / DingTalk notification after the whole session finishes.
 
-    Results are split by project (``application/testCases/<api|ui>/<project>/...``)
+    Results are split by project (``testCases/<api|ui>/<project>/...``)
     and each project is sent to its own ``projects.<name>.notify`` webhook
     (falls back to global ``notify``).
     """

@@ -186,16 +186,16 @@ def get_project_config(project: str) -> dict[str, Any]:
 
 
 def resolve_project_name(path: str | Path) -> str:
-    """从用例路径解析项目名，约定 application/testCases/<api|ui>/<project>/..."""
+    """从用例路径解析项目名，约定 testCases/<api|ui>/<project>/..."""
     parts = Path(path).resolve().parts
     try:
         idx = parts.index("testCases")
     except ValueError as exc:
-        raise ValueError(f"Path is not under application/testCases: {path}") from exc
+        raise ValueError(f"Path is not under testCases: {path}") from exc
     if len(parts) <= idx + 2:
         raise ValueError(
             f"Cannot resolve project from path {path}; "
-            f"expected application/testCases/<api|ui>/<project>/..."
+            f"expected testCases/<api|ui>/<project>/..."
         )
     layer = parts[idx + 1]
     if layer not in {"api", "ui"}:

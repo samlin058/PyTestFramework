@@ -42,7 +42,7 @@ def _resolve(path: str | Path) -> Path:
 
     - 绝对路径：直接使用
     - 仅文件名（如 user.yaml）：优先取调用方同级 data/<文件名>
-    - 其它相对路径：项目根 → application/testCases/<path>
+    - 其它相对路径：项目根 → testCases/<path>
     """
     p = Path(path)
     if p.is_absolute():
@@ -56,7 +56,7 @@ def _resolve(path: str | Path) -> Path:
     candidate = resolve_path(path)
     if candidate.exists():
         return candidate
-    return PROJECT_ROOT / "application" / "testCases" / path
+    return PROJECT_ROOT / "testCases" / path
 
 
 def _shield_yaml_placeholders(text: str) -> tuple[str, dict[str, str]]:
@@ -141,7 +141,7 @@ def parametrize_data(path: str | Path, key: str | None = "cases") -> list[Any]:
 
     加载后自动解析占位符：
     - ``{{generate_string(12)}}`` / ``{{generate_email}}`` → ``service.utils.random_generator``（无参可省略 ``()``）
-    - ``@{api.AITF.create_user()}`` → ``application.datafactory``（无参可省略 ``()``）
+    - ``@{api.AITF.create_user()}`` → ``domain.datafactory``（无参可省略 ``()``）
     - ``${user}`` → 项目 ``global_var``
 
     推荐只传文件名（如 ``user.yaml``），自动从调用方同级 ``data/`` 目录加载。

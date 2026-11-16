@@ -9,7 +9,7 @@ _API_ROOT = Path(__file__).resolve().parent
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """自动为 application/testCases/api 下用例打上 api 标记，无需每个方法再写 @pytest.mark.api。"""
+    """自动为 testCases/api 下用例打上 api 标记，无需每个方法再写 @pytest.mark.api。"""
     for item in items:
         try:
             Path(item.path).resolve().relative_to(_API_ROOT)
@@ -20,5 +20,5 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 @pytest.fixture(autouse=True)
 def _allure_api_feature() -> None:
-    """自动为 application/testCases/api 下用例打上 Allure Feature=API。"""
+    """自动为 testCases/api 下用例打上 Allure Feature=API。"""
     allure.dynamic.feature("API")

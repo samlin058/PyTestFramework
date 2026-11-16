@@ -6,12 +6,12 @@ import pytest
 
 from service.config import get_config, get_project_config, resolve_project_name
 from service.database import DatabaseClient
-from application.datafactory.api.AITF import user_factory as user_factory_module
+from domain.datafactory.api.AITF import user_factory as user_factory_module
 
 
 @pytest.fixture
 def project_name(request: pytest.FixtureRequest) -> str:
-    """从当前用例路径解析项目名（application/testCases/<api|ui>/<project>/...）。"""
+    """从当前用例路径解析项目名（testCases/<api|ui>/<project>/...）。"""
     return resolve_project_name(request.path)
 
 
