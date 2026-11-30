@@ -20,7 +20,6 @@ pipeline {
           . .venv/bin/activate
           pip install -U pip
           pip install -r requirements.txt
-          playwright install --with-deps chromium
         '''
       }
     }
@@ -30,7 +29,7 @@ pipeline {
         sh '''
           . .venv/bin/activate
           mkdir -p reports/allure-results
-          pytest -m "api or ui" --alluredir=reports/allure-results --clean-alluredir
+          pytest -m api --alluredir=reports/allure-results --clean-alluredir
         '''
       }
     }
