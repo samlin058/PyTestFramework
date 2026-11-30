@@ -28,7 +28,7 @@ notify:
 projects:
   AITF:
     # API 配置
-    api_base_url: http://127.0.0.1:8000/
+    api_base_url: http://127.0.0.1:8005/
     # UI 配置
     ui:
       base_url: http://127.0.0.1:5173/
