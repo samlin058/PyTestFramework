@@ -1,18 +1,22 @@
 pipeline {
   agent any
 
+  parameters {
+    string(
+      name: 'API_BASE_URL',
+      // Jenkins 在容器内时，127.0.0.1 指向容器自己；Docker Desktop 用 host.docker.internal 访问宿主机
+      defaultValue: 'http://host.docker.internal:8000/',
+      description: '被测 API 地址（容器内勿用 127.0.0.1）'
+    )
+  }
+
   environment {
     ENV = 'test'
     PYTHONUNBUFFERED = '1'
+    API_BASE_URL = "${params.API_BASE_URL}"
   }
 
   stages {
-    stage('Checkout') {
-      steps {
-        checkout scm
-      }
-    }
-
     stage('Setup') {
       steps {
         sh '''
@@ -28,6 +32,7 @@ pipeline {
       steps {
         sh '''
           . .venv/bin/activate
+          echo "API_BASE_URL=${API_BASE_URL}"
           mkdir -p reports/allure-results
           pytest -m api --alluredir=reports/allure-results --clean-alluredir
         '''
