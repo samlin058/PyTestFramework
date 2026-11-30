@@ -9,17 +9,19 @@ from service.ui import UiBizBase
 
 class LoginBiz(UiBizBase):
     """AITF UI 登录业务：封装登录页操作流程。"""
+
     def __init__(self, page: Page | None = None, *, project: str = "AITF") -> None:
-        super().__init__(page, project=project, elements="login")
+        super().__init__(page, project=project)
 
     @allure.step("业务: UI 登录")
     def login(self, username: str, password: str) -> None:
         base_url = get_project_config("AITF").get("ui").get("base_url")
         self.ui.open(base_url)
-        self.ui.type("account", username)
-        self.ui.type("password", password)
-        self.ui.click("submit")
-
+        self.ui.type("login", "account", username)
+        self.ui.type("login", "password", password)
+        self.ui.click("login", "submit")
+        # 等登录成功后从 /login 跳回首页，再读 url 才准
+        self.ui.wait_url(base_url)
 
 
 if __name__ == "__main__":

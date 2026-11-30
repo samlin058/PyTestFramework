@@ -1,14 +1,35 @@
 from __future__ import annotations
 
-from typing import Any
-
 from domain.assets.api.AITF.function import LoginView, UserViewSet
+from service.http import ApiResponse, HttpClient
 from service.utils.random_generator import *
 
-# 创建新用户
-def create_user(account: str, username: str, email: str, password: str) -> dict[str, Any]:
-    token = LoginView().post(account="admin", password="123456")["token"]
-    return UserViewSet().create(token=token, account=account, username=username, email=email, password=password)
+
+def create_user(
+    account: str,
+    username: str,
+    email: str,
+    password: str,
+    *,
+    token: str | None = None,
+    http_client: HttpClient | None = None,
+) -> ApiResponse:
+    """创建新用户。
+
+    可不传 token（内部登录 admin）；也可注入已有 token / http_client。
+    """
+    if token is None:
+        token = LoginView(http_client=http_client).post(
+            account="admin",
+            password="123456",
+        )["token"]
+    return UserViewSet(http_client=http_client).create(
+        token=token,
+        account=account,
+        username=username,
+        email=email,
+        password=password,
+    )
 
 
 if __name__ == "__main__":
@@ -20,4 +41,3 @@ if __name__ == "__main__":
         password="123456",
     )
     print(f"status={response.status_code}, body={response.body}")
-    

@@ -6,6 +6,13 @@ import pytest
 from playwright.sync_api import Browser, Page, Playwright, sync_playwright
 
 from service.config import get_config
+from service.ui.elements_loader import preload_all_ui_elements
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _preload_ui_elements() -> None:
+    """测试会话开始前预加载 domain/assets/ui 下全部页面元素 YAML。"""
+    preload_all_ui_elements()
 
 
 @pytest.fixture
