@@ -48,6 +48,6 @@ projects:
     notify:
       wecom:
         webhook: ""
-#      dingtalk:
-#        webhook: "https://oapi.dingtalk.com/robot/send?access_token=3a97895b421c4feead313c2f4e5497037e70fa31439c60baf724ed9e71a9be74"
-#        secret: "SEC2b1b97b713f82354452c65fb40ba93cbe77ee8dde8d13a88cbd055d7ecb0509f"
+      dingtalk:
+        webhook: "https://oapi.dingtalk.com/robot/send?access_token=3a97895b421c4feead313c2f4e5497037e70fa31439c60baf724ed9e71a9be74"
+        secret: "SEC2b1b97b713f82354452c65fb40ba93cbe77ee8dde8d13a88cbd055d7ecb0509f"
