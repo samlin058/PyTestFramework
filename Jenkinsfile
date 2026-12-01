@@ -8,12 +8,26 @@ pipeline {
       defaultValue: 'http://host.docker.internal:8000/',
       description: '被测 API 地址（容器内勿用 127.0.0.1）'
     )
+    string(
+      name: 'DB_HOST',
+      defaultValue: 'host.docker.internal',
+      description: 'MySQL 地址（容器内勿用 127.0.0.1）'
+    )
+    string(name: 'DB_PORT', defaultValue: '3306', description: 'MySQL 端口')
+    string(name: 'DB_USER', defaultValue: 'root', description: 'MySQL 用户')
+    password(name: 'DB_PASSWORD', defaultValue: '123456', description: 'MySQL 密码')
+    string(name: 'DB_NAME', defaultValue: 'aitf', description: 'MySQL 库名')
   }
 
   environment {
     ENV = 'test'
     PYTHONUNBUFFERED = '1'
     API_BASE_URL = "${params.API_BASE_URL}"
+    DB_HOST = "${params.DB_HOST}"
+    DB_PORT = "${params.DB_PORT}"
+    DB_USER = "${params.DB_USER}"
+    DB_PASSWORD = "${params.DB_PASSWORD}"
+    DB_NAME = "${params.DB_NAME}"
   }
 
   stages {
@@ -33,6 +47,7 @@ pipeline {
         sh '''
           . .venv/bin/activate
           echo "API_BASE_URL=${API_BASE_URL}"
+          echo "DB_HOST=${DB_HOST} DB_PORT=${DB_PORT} DB_NAME=${DB_NAME}"
           mkdir -p reports/allure-results
           pytest -m api --alluredir=reports/allure-results --clean-alluredir
         '''
