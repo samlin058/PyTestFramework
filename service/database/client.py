@@ -25,9 +25,9 @@ class DatabaseClient:
         self._conn = pymysql.connect(
             host=self.config.get("host", "127.0.0.1"),
             port=int(self.config.get("port", 3306)),
-            user=self.config.get("user", "root"),
-            password=self.config.get("password", ""),
-            database=self.config.get("database", ""),
+            user=str(self.config.get("user", "root")),
+            password=str(self.config.get("password", "")),
+            database=str(self.config.get("database", "")),
             charset="utf8mb4",
             cursorclass=pymysql.cursors.DictCursor,
             autocommit=True,

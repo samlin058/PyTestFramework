@@ -34,7 +34,7 @@ projects:
       base_url: http://127.0.0.1:5173/
     # 数据库配置
     db:
-      enabled: false
+      enabled: true
       host: 127.0.0.1
       port: 3306
       user: root
@@ -43,7 +43,7 @@ projects:
     # 项目全局变量配置
     global_var:
       user: admin
-      password: 123456
+      password: "123456"
     # 项目通知配置（未就绪的通道请留空，避免发到无效 URL）
     notify:
       wecom:
