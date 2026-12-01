@@ -5,8 +5,8 @@ pipeline {
     string(
       name: 'API_BASE_URL',
       // Jenkins 在容器内时，127.0.0.1 指向容器自己；Docker Desktop 用 host.docker.internal 访问宿主机
-      defaultValue: 'http://host.docker.internal:8000/',
-      description: '被测 API 地址（容器内勿用 127.0.0.1）'
+      defaultValue: 'http://host.docker.internal:8005/',
+      description: '被测 API 地址（容器内勿用 127.0.0.1；与 test.yaml 默认端口一致）'
     )
     string(
       name: 'DB_HOST',
