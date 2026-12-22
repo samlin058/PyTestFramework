@@ -47,26 +47,17 @@ python .cursor/skills/clear-project/scripts/clear_project.py --project DemoAPI -
 `<P>` 必须与项目名**完全相等**（大小写敏感）：
 
 ```text
-project/<P>/                    # 含 requirements/、apis/ 及其中文件
-domain/assets/api/<P>/
-domain/assets/ui/<P>/
-domain/business/api/<P>/
-domain/business/ui/<P>/
-domain/datafactory/api/<P>/
-domain/datafactory/db/<P>/
-domain/datafactory/ui/<P>/
-testCases/api/<P>/
-testCases/ui/<P>/
+domain/<P>/                     # 含 asset（api、ui、requirements）/ business / datafactory
+testCases/<P>/
 service/config/{dev,test,prod}.yaml  → 仅移除 projects.<P> 块
 ```
 
 ## 安全规则（必须遵守）
 
 1. **只删目标项目**：路径末级目录名必须等于 `<P>`；不得递归清理兄弟目录
-2. **不动其它 projects**：配置编辑只移除 `projects.<P>`，保留其余项目与全部注释
-3. **不碰框架层**：禁止删除根目录 `project/` 本身（只删其下的 `<P>/`）、`service/`（除上述 yaml 内单项目块）、`pytest.ini`、`requirements.txt`、公共 `conftest.py` 等
-4. **遗留扁平文件**：`domain/datafactory/db/*.py`（无项目子目录）默认**不删**；若用户坚持清 AITF 且点名这些文件，先确认再单独处理
-5. **名称校验**：拒绝空名、路径分隔符、`.` / `..`
+2. **不动其它 projects**：配置编辑只移除 `projects.<P>`（含其中的 `diagnosis`），保留其余项目与全部注释
+3. **不碰框架层**：禁止删除根目录 `domain/` 本身（只删其下的 `<P>/`）、`service/`（除上述 yaml 内单项目块）、`pytest.ini`、`requirements.txt`、公共 `conftest.py` 等
+4. **名称校验**：拒绝空名、路径分隔符、`.` / `..`
 
 ## 完成后向用户回报
 

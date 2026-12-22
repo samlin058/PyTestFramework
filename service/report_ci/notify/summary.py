@@ -48,8 +48,10 @@ def _project_from_parts(parts: tuple[str, ...] | list[str]) -> str | None:
     if "testCases" not in parts:
         return None
     idx = parts.index("testCases")
-    if len(parts) > idx + 2 and parts[idx + 1] in {"api", "ui"}:
-        return parts[idx + 2]
+    if len(parts) > idx + 1:
+        project = parts[idx + 1]
+        if project not in {"conftest.py", "__pycache__", "__init__.py"} and not str(project).endswith(".py"):
+            return project
     return None
 
 

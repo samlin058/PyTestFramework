@@ -51,3 +51,94 @@ projects:
       dingtalk:
         webhook: "https://oapi.dingtalk.com/robot/send?access_token=3a97895b421c4feead313c2f4e5497037e70fa31439c60baf724ed9e71a9be74"
         secret: "SEC2b1b97b713f82354452c65fb40ba93cbe77ee8dde8d13a88cbd055d7ecb0509f"
+        
+  loan_market:
+    api_base_url: "http://127.0.0.1:8000/"
+    ui:
+      base_url: ""
+    db:
+      enabled: false
+      host: 127.0.0.1
+      port: 3306
+      user: root
+      password: ""
+      database: loan_market
+    global_var:
+      user: admin
+      password: "123456"
+    notify:
+      wecom:
+        webhook: ""
+      dingtalk:
+        webhook: ""
+        secret: ""
+    # 失败原因分析（可选）。口令不要写在本文件，放到 diagnosis.secrets.yaml 或环境变量。
+    # diagnosis:
+    #   backend:
+    #     source_dir: domain/loan_market/backend
+    #     branch: ""
+    #     commit: ""
+    #   ssh:
+    #     host: ""
+    #     port: 22
+    #     user: ""
+    #     auth: key
+    #     key_path: ""
+    #     password_env: DIAG_LOAN_MARKET_SSH_PASSWORD
+    #     passphrase_env: DIAG_LOAN_MARKET_SSH_PASSPHRASE
+    #   logs:
+    #     dirs: []
+    #     timezone: Asia/Shanghai
+    #     window_seconds: 30
+    #   db:
+    #     enabled: false
+    #     host: 127.0.0.1
+    #     port: 3306
+    #     user: readonly
+    #     password_env: DIAG_LOAN_MARKET_DB_PASSWORD
+    #     database: loan_market
+  testProject:
+    api_base_url: "http://127.0.0.1:8000/"
+    ui:
+      base_url: "https://www.jd.com/"
+    db:
+      enabled: false
+      host: 127.0.0.1
+      port: 3306
+      user: root
+      password: ""
+      database: testproject
+    global_var:
+      user: admin
+      password: "123456"
+    notify:
+      wecom:
+        webhook: ""
+      dingtalk:
+        webhook: ""
+        secret: ""
+    # 失败原因分析（可选）。口令放到 diagnosis.secrets.yaml 或环境变量，不要写进本文件。
+    # diagnosis:
+    #   backend:
+    #     source_dir: domain/testProject/backend
+    #     branch: ""
+    #     commit: ""
+    #   ssh:
+    #     host: ""
+    #     port: 22
+    #     user: ""
+    #     auth: key
+    #     key_path: ""
+    #     password_env: DIAG_testProject_SSH_PASSWORD
+    #     passphrase_env: DIAG_testProject_SSH_PASSPHRASE
+    #   logs:
+    #     dirs: []
+    #     timezone: Asia/Shanghai
+    #     window_seconds: 30
+    #   db:
+    #     enabled: false
+    #     host: 127.0.0.1
+    #     port: 3306
+    #     user: readonly
+    #     password_env: DIAG_testProject_DB_PASSWORD
+    #     database: ""

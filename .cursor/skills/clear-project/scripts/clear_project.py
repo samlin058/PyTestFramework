@@ -26,16 +26,8 @@ ENV_FILES = ("dev.yaml", "test.yaml", "prod.yaml")
 
 # Relative directory roots that may contain a per-project folder.
 PROJECT_DIR_ROOTS = (
-    "project",
-    "domain/assets/api",
-    "domain/assets/ui",
-    "domain/business/api",
-    "domain/business/ui",
-    "domain/datafactory/api",
-    "domain/datafactory/db",
-    "domain/datafactory/ui",
-    "testCases/api",
-    "testCases/ui",
+    "domain",
+    "testCases",
 )
 
 

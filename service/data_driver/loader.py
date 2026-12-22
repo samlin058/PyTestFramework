@@ -37,11 +37,24 @@ def _caller_dir() -> Path | None:
     return None
 
 
+def _project_data_dir(start: Path) -> Path | None:
+    """定位 testCases/<project>/data。调用方通常在 api/ 或 ui/ 下。"""
+    path = start.resolve()
+    if path.is_file():
+        path = path.parent
+    for current in (path, *path.parents):
+        if current.parent.name == "testCases":
+            return current / "data"
+        if current.name == "testCases":
+            return None
+    return None
+
+
 def _resolve(path: str | Path) -> Path:
     """解析数据文件路径。
 
     - 绝对路径：直接使用
-    - 仅文件名（如 user.yaml）：优先取调用方同级 data/<文件名>
+    - 仅文件名（如 user.yaml）：优先取当前项目 data/<文件名>
     - 其它相对路径：项目根 → testCases/<path>
     """
     p = Path(path)
@@ -51,6 +64,9 @@ def _resolve(path: str | Path) -> Path:
     if len(p.parts) == 1:
         caller = _caller_dir()
         if caller is not None:
+            data_dir = _project_data_dir(caller)
+            if data_dir is not None:
+                return data_dir / p.name
             return caller / "data" / p.name
 
     candidate = resolve_path(path)
@@ -141,10 +157,10 @@ def parametrize_data(path: str | Path, key: str | None = "cases") -> list[Any]:
 
     加载后自动解析占位符：
     - ``{{generate_string(12)}}`` / ``{{generate_email}}`` → ``service.utils.random_generator``（无参可省略 ``()``）
-    - ``@{api.AITF.create_user()}`` → ``domain.datafactory``（无参可省略 ``()``）
+    - ``@{AITF.api.create_user()}`` → ``domain.<项目>.datafactory``（无参可省略 ``()``）
     - ``${user}`` → 项目 ``global_var``
 
-    推荐只传文件名（如 ``user.yaml``），自动从调用方同级 ``data/`` 目录加载。
+    推荐只传文件名（如 ``user.yaml``），自动从当前项目 ``data/`` 目录加载。
     """
     file_path = _resolve(path)
     if not file_path.exists():

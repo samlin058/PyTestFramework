@@ -1,0 +1,28 @@
+扫描摘要:
+  url: https://example.com/
+  title: Example Domain
+  scanned_at: "2026-12-17T23:00:00"
+  page_stable: true
+  element_total: 3
+  type_counts:
+    Link: 1
+    Text: 2
+  locator_passed: 3
+  locator_ambiguous: 0
+  locator_failed: 0
+页面元素:
+  主要内容区域-文本-ExampleDomain:
+    locator: "page.getByText('Example Domain', { exact: true })"
+    type: Text
+    region: 主要内容区域
+    quality: B
+    validation: passed
+  主要内容区域-链接-Moreinformation...:
+    locator: "page.getByRole('link', { name: 'More information...', exact: true })"
+    type: Link
+    region: 主要内容区域
+    quality: A
+    validation: passed
+存在定位歧义: {}
+定位失败: {}
+待人工确认: {}

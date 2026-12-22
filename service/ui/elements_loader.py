@@ -10,15 +10,18 @@ from service.utils.path_util import PROJECT_ROOT
 # project -> page_name -> keyword -> selector
 _REGISTRY: dict[str, dict[str, dict[str, str]]] = {}
 
+_DOMAIN_ROOT = PROJECT_ROOT / "domain"
+
 
 def ui_assets_root(project: str | None = None) -> Path:
-    """``domain/assets/ui`` 或 ``domain/assets/ui/<project>``。"""
-    root = PROJECT_ROOT / "domain" / "assets" / "ui"
-    return root if project is None else root / project
+    """``domain`` 或 ``domain/<project>/asset/ui``。"""
+    if project is None:
+        return _DOMAIN_ROOT
+    return _DOMAIN_ROOT / project / "asset" / "ui"
 
 
 def elements_path(project: str, page_name: str) -> Path:
-    """返回 `domain/assets/ui/<project>/<page_name>.yaml` 路径。"""
+    """返回 `domain/<project>/asset/ui/<page_name>.yaml` 路径。"""
     return ui_assets_root(project) / f"{page_name}.yaml"
 
 
@@ -66,14 +69,21 @@ def load_project_ui_elements(project: str, *, force: bool = False) -> dict[str, 
 
 
 def preload_all_ui_elements(*, force: bool = False) -> dict[str, dict[str, dict[str, str]]]:
-    """扫描 ``domain/assets/ui/*``，预加载所有项目的页面元素。"""
+    """扫描 ``domain/*/asset/ui``，预加载所有项目的页面元素。"""
     root = ui_assets_root()
     if not root.is_dir():
         return {}
 
     for path in sorted(root.iterdir()):
-        if path.is_dir() and not path.name.startswith("."):
-            load_project_ui_elements(path.name, force=force)
+        if not path.is_dir() or path.name.startswith((".", "_")):
+            continue
+        ui_dir = path / "asset" / "ui"
+        # 初始化骨架可能只有 .gitkeep，无页面 YAML 时跳过，避免拖垮整个 UI 会话预加载
+        if not ui_dir.is_dir():
+            continue
+        if not any(ui_dir.glob("*.yaml")) and not any(ui_dir.glob("*.yml")):
+            continue
+        load_project_ui_elements(path.name, force=force)
     return _REGISTRY
 
 

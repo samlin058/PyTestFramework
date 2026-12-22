@@ -85,7 +85,9 @@ class HttpClient:
                 timeout=req_timeout,
                 **kwargs,
             )
-            return self._finalize_response(response)
+            result = self._finalize_response(response)
+            self._record_exchange(request_payload, result)
+            return result
 
     def _finalize_response(self, response: requests.Response) -> ApiResponse:
         """将 Response 转为 ApiResponse，并记录 Allure / 日志。"""
@@ -162,6 +164,30 @@ class HttpClient:
         except Exception:
             text = response.text or ""
             return text[:2000]
+
+    @staticmethod
+    def _record_exchange(request_payload: dict[str, Any], result: ApiResponse) -> None:
+        """把当前用例的请求/响应摘要写入本次 run 证据，敏感字段打码。"""
+        try:
+            from service.execution.run_recorder import record_http_exchange
+        except Exception:
+            return
+        record_http_exchange(
+            {
+                "project": request_payload.get("project"),
+                "name": request_payload.get("name"),
+                "method": request_payload.get("method"),
+                "url": request_payload.get("url"),
+                "headers": request_payload.get("headers"),
+                "params": request_payload.get("params"),
+                "path_params": request_payload.get("path_params"),
+                "json": request_payload.get("json"),
+                "data": request_payload.get("data"),
+                "status_code": result.status_code,
+                "response_headers": result.headers,
+                "response_body": result.body,
+            }
+        )
 
     @staticmethod
     def _safe_dump(payload: Any) -> str:

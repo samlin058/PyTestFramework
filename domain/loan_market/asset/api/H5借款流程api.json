@@ -1,0 +1,1547 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "默认模块",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/agreement/list": {
+      "get": {
+        "summary": "协议查询",
+        "deprecated": false,
+        "description": "AgreementController.get",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "noStoreTimeStamp",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "1743580872347",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "typeList",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "TRIPARTITE_LOAN_CONTRACT",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "productCode",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "QINGHUA",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "loanCardId",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "508",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "periods",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "12",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "loanAmt",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "600000",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "837307",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/credit-assessment/new": {
+      "post": {
+        "summary": "授信任务创建",
+        "deprecated": false,
+        "description": "AssessmentController.init",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "837581",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "examples": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/credit-assessment/status": {
+      "get": {
+        "summary": "授信评估查询",
+        "deprecated": false,
+        "description": "AssessmentController.status\n\nmoreCredit逻辑：当存在多个成功授信，或者 一个以上成功授信且一个授信中时，返回true走一推多逻辑",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "837291",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "null"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "moreCredit": {
+                          "type": "boolean",
+                          "title": "授信是否一推多",
+                          "description": "ture-是 false-否"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "moreCredit"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "error",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "code": 0,
+                  "message": null,
+                  "error": null,
+                  "data": {
+                    "status": "FAILED"
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/credit-assessment/result": {
+      "get": {
+        "summary": "授信结果查询",
+        "deprecated": false,
+        "description": "AssessmentController.result",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "6431",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "843339",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "null"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "productCode": {
+                          "type": "null"
+                        },
+                        "productName": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "partnerCode": {
+                          "type": "null"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "amt": {
+                          "type": "null"
+                        },
+                        "minBorrowingAmt": {
+                          "type": "null"
+                        },
+                        "supportPeriods": {
+                          "type": "null"
+                        },
+                        "intervalAmount": {
+                          "type": "null"
+                        },
+                        "expireDate": {
+                          "type": "null"
+                        },
+                        "approveTime": {
+                          "type": "integer"
+                        },
+                        "supportPeriodList": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "productCode",
+                        "partnerCode",
+                        "status",
+                        "amt",
+                        "minBorrowingAmt",
+                        "supportPeriods",
+                        "intervalAmount",
+                        "expireDate",
+                        "approveTime",
+                        "supportPeriodList",
+                        "productName",
+                        "description"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "error",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "code": 0,
+                  "message": null,
+                  "error": null,
+                  "data": {
+                    "productCode": null,
+                    "partnerCode": null,
+                    "status": "REJECT",
+                    "amt": null,
+                    "minBorrowingAmt": null,
+                    "supportPeriods": null,
+                    "intervalAmount": null,
+                    "expireDate": null,
+                    "approveTime": 1758097233689,
+                    "supportPeriodList": []
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/credit-assessment/moreResult": {
+      "get": {
+        "summary": "授信结果查询 -一推多页面",
+        "deprecated": false,
+        "description": "AssessmentController.moreResult",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "837291",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "null"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "finished": {
+                          "type": "boolean"
+                        },
+                        "list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "productCode": {
+                                "type": "null"
+                              },
+                              "partnerCode": {
+                                "type": "null"
+                              },
+                              "status": {
+                                "type": "string"
+                              },
+                              "amt": {
+                                "type": "null"
+                              },
+                              "minBorrowingAmt": {
+                                "type": "null"
+                              },
+                              "supportPeriods": {
+                                "type": "null"
+                              },
+                              "intervalAmount": {
+                                "type": "null"
+                              },
+                              "expireDate": {
+                                "type": "null"
+                              },
+                              "approveTime": {
+                                "type": "integer"
+                              },
+                              "supportPeriodList": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "finished",
+                        "list"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "error",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "code": 0,
+                  "message": null,
+                  "error": null,
+                  "data": {
+                    "finished": true,
+                    "list": [
+                      {
+                        "productCode": null,
+                        "partnerCode": null,
+                        "status": "REJECT",
+                        "amt": null,
+                        "minBorrowingAmt": null,
+                        "supportPeriods": null,
+                        "intervalAmount": null,
+                        "expireDate": null,
+                        "approveTime": 1758097233689,
+                        "supportPeriodList": []
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/card/check": {
+      "post": {
+        "summary": "校验银行卡是否支持",
+        "deprecated": false,
+        "description": "CardController.check",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/order/create": {
+      "post": {
+        "summary": "创建借款订单(提现)",
+        "deprecated": false,
+        "description": "OrderController.create",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loanAmt": {
+                    "type": "integer"
+                  },
+                  "periods": {
+                    "type": "integer"
+                  },
+                  "usage": {
+                    "type": "string"
+                  },
+                  "productCode": {
+                    "type": "string"
+                  },
+                  "cardId": {
+                    "type": "integer"
+                  },
+                  "benefit": {
+                    "type": "boolean",
+                    "title": "是否勾选权益"
+                  },
+                  "orderNo": {
+                    "type": "string"
+                  },
+                  "smsCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "loanAmt",
+                  "periods",
+                  "usage",
+                  "productCode",
+                  "cardId",
+                  "benefit"
+                ]
+              },
+              "example": {
+                "loanAmt": 100000,
+                "periods": 3,
+                "usage": "WSGW",
+                "productCode": "RUIDAI",
+                "cardId": 887
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/order/create/card-reconfirm": {
+      "post": {
+        "summary": "订单申请二次绑卡确认",
+        "deprecated": false,
+        "description": "OrderController.cardReconfirm",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string"
+                  },
+                  "verifyCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "orderId",
+                  "verifyCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/order/repay/cashier-info": {
+      "get": {
+        "summary": "还款试算",
+        "deprecated": false,
+        "description": "RepayPlanController.repayablePeriod",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "900",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "settleAll",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "false",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "838392",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/order/repay/payment": {
+      "post": {
+        "summary": "订单还款",
+        "deprecated": false,
+        "description": "RepayPlanController.payment",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string"
+                  },
+                  "cardId": {
+                    "type": "integer"
+                  },
+                  "periods": {
+                    "type": "integer"
+                  },
+                  "settleAll": {
+                    "type": "boolean"
+                  },
+                  "repayAmt": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "orderId",
+                  "cardId",
+                  "periods",
+                  "settleAll",
+                  "repayAmt"
+                ]
+              },
+              "examples": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/order/repay/plan-calculate2": {
+      "post": {
+        "summary": "借款试算",
+        "deprecated": false,
+        "description": "RepayPlanController.planCalculate",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loanAmt": {
+                    "type": "integer"
+                  },
+                  "periods": {
+                    "type": "integer"
+                  },
+                  "productCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "loanAmt",
+                  "periods",
+                  "productCode"
+                ]
+              },
+              "example": {
+                "benefit": false,
+                "loanAmt": 700000,
+                "periods": 12,
+                "productCode": "RENPIN_API"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/order/repay/my-repay-plan": {
+      "get": {
+        "summary": "订单还款计划接口",
+        "deprecated": false,
+        "description": "RepayPlanController.myRepayPlan",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/card/support-list": {
+      "get": {
+        "summary": "获取渠道支持的银行卡列表",
+        "deprecated": false,
+        "description": "CardController.supportList",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "productCode",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/order/detail": {
+      "get": {
+        "summary": "借款订单详情",
+        "deprecated": false,
+        "description": "OrderController.detail",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/card/init-card-task": {
+      "post": {
+        "summary": "创建绑卡任务",
+        "deprecated": false,
+        "description": "CardController.initBindCardTask",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cardNo": {
+                    "type": "string"
+                  },
+                  "mobile": {
+                    "type": "string"
+                  },
+                  "productCode": {
+                    "type": "string"
+                  },
+                  "cardBindType": {
+                    "type": "string"
+                  },
+                  "orderNo": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cardNo",
+                  "mobile",
+                  "productCode",
+                  "cardBindType",
+                  "orderNo"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/card/bind-card-apply": {
+      "post": {
+        "summary": "绑卡申请",
+        "deprecated": false,
+        "description": "CardController.bindCardApply",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Login-Uid",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productCode": {
+                    "type": "string"
+                  },
+                  "cardNo": {
+                    "type": "string"
+                  },
+                  "mobile": {
+                    "type": "string"
+                  },
+                  "cardBindType": {
+                    "type": "string"
+                  },
+                  "orderNo": {
+                    "type": "null"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "productCode",
+                  "cardNo",
+                  "mobile",
+                  "cardBindType",
+                  "orderNo",
+                  "taskId"
+                ]
+              },
+              "example": {
+                "productCode": "HUOSHANRONG",
+                "cardNo": "6217002400000000011",
+                "mobile": "13052755904",
+                "cardBindType": "loan",
+                "orderNo": null
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/card/verify": {
+      "post": {
+        "summary": "验卡",
+        "deprecated": false,
+        "description": "CardController.verifyCard",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "taskId": {
+                    "type": "string"
+                  },
+                  "verifyCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "taskId",
+                  "verifyCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/enum/list": {
+      "get": {
+        "summary": "获取枚举列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "null"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "limit-status": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "occupation-type": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "salary-level": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "loan-status": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "product-list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "enable": {
+                                "type": "boolean"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "enable",
+                              "label"
+                            ]
+                          }
+                        },
+                        "common-contacts-relation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "task-status": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "repay-status": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "loan-usage": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "product-mode": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "contacts-type": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "marriage": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "product-loan-type": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "edu-level": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "industry-type": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "user-status": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        },
+                        "emergency-contacts-relation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "value",
+                              "label"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "limit-status",
+                        "occupation-type",
+                        "salary-level",
+                        "loan-status",
+                        "product-list",
+                        "common-contacts-relation",
+                        "task-status",
+                        "repay-status",
+                        "loan-usage",
+                        "product-mode",
+                        "contacts-type",
+                        "marriage",
+                        "product-loan-type",
+                        "edu-level",
+                        "industry-type",
+                        "user-status",
+                        "emergency-contacts-relation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "error",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {},
+    "securitySchemes": {}
+  },
+  "servers": [],
+  "security": []
+}

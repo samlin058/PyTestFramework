@@ -114,18 +114,18 @@ def scaffold_dirs(project: str, *, force: bool) -> list[str]:
     p = project
 
     dirs = [
-        root / "project" / p / "requirements",
-        root / "project" / p / "apis",
-        root / "domain" / "assets" / "api" / p / "api_info",
-        root / "domain" / "assets" / "api" / p / "function",
-        root / "domain" / "assets" / "ui" / p,
-        root / "domain" / "business" / "api" / p,
-        root / "domain" / "business" / "ui" / p,
-        root / "domain" / "datafactory" / "api" / p,
-        root / "domain" / "datafactory" / "db" / p,
-        root / "domain" / "datafactory" / "ui" / p,
-        root / "testCases" / "api" / p / "data",
-        root / "testCases" / "ui" / p / "data",
+        root / "domain" / p / "asset" / "api",
+        root / "domain" / p / "asset" / "ui",
+        root / "domain" / p / "asset" / "requirements",
+        root / "domain" / p / "business" / "api",
+        root / "domain" / p / "business" / "api_biz",
+        root / "domain" / p / "business" / "ui",
+        root / "domain" / p / "datafactory" / "api",
+        root / "domain" / p / "datafactory" / "db",
+        root / "domain" / p / "datafactory" / "ui",
+        root / "testCases" / p / "api",
+        root / "testCases" / p / "ui",
+        root / "testCases" / p / "data",
     ]
 
     conflict = []
@@ -157,50 +157,52 @@ def scaffold_dirs(project: str, *, force: bool) -> list[str]:
     empty_init = ""
     empty_all = 'from __future__ import annotations\n\n__all__: list[str] = []\n'
 
-    write_text(root / "domain" / "assets" / "api" / p / "__init__.py", empty_init, force=force, created=created)
+    write_text(root / "domain" / p / "__init__.py", empty_init, force=force, created=created)
+    write_text(root / "domain" / p / "business" / "__init__.py", empty_init, force=force, created=created)
     write_text(
-        root / "domain" / "assets" / "api" / p / "function" / "__init__.py",
+        root / "domain" / p / "business" / "api" / "__init__.py",
         empty_all,
         force=force,
         created=created,
     )
     write_text(
-        root / "domain" / "business" / "api" / p / "__init__.py",
+        root / "domain" / p / "business" / "api_biz" / "__init__.py",
         empty_all,
         force=force,
         created=created,
     )
     write_text(
-        root / "domain" / "business" / "ui" / p / "__init__.py",
+        root / "domain" / p / "business" / "ui" / "__init__.py",
         empty_init,
         force=force,
         created=created,
     )
+    write_text(root / "domain" / p / "datafactory" / "__init__.py", empty_init, force=force, created=created)
     write_text(
-        root / "domain" / "datafactory" / "api" / p / "__init__.py",
+        root / "domain" / p / "datafactory" / "api" / "__init__.py",
         empty_all,
         force=force,
         created=created,
     )
     write_text(
-        root / "domain" / "datafactory" / "db" / p / "__init__.py",
+        root / "domain" / p / "datafactory" / "db" / "__init__.py",
         empty_all,
         force=force,
         created=created,
     )
     write_text(
-        root / "domain" / "datafactory" / "ui" / p / "__init__.py",
+        root / "domain" / p / "datafactory" / "ui" / "__init__.py",
         empty_init,
         force=force,
         created=created,
     )
 
-    touch(root / "project" / p / "requirements" / ".gitkeep", force=force, created=created)
-    touch(root / "project" / p / "apis" / ".gitkeep", force=force, created=created)
-    touch(root / "domain" / "assets" / "api" / p / "api_info" / ".gitkeep", force=force, created=created)
-    touch(root / "domain" / "assets" / "ui" / p / ".gitkeep", force=force, created=created)
-    touch(root / "testCases" / "api" / p / "data" / ".gitkeep", force=force, created=created)
-    touch(root / "testCases" / "ui" / p / "data" / ".gitkeep", force=force, created=created)
+    touch(root / "domain" / p / "asset" / "api" / ".gitkeep", force=force, created=created)
+    touch(root / "domain" / p / "asset" / "ui" / ".gitkeep", force=force, created=created)
+    touch(root / "domain" / p / "asset" / "requirements" / ".gitkeep", force=force, created=created)
+    touch(root / "testCases" / p / "api" / ".gitkeep", force=force, created=created)
+    touch(root / "testCases" / p / "ui" / ".gitkeep", force=force, created=created)
+    touch(root / "testCases" / p / "data" / ".gitkeep", force=force, created=created)
 
     return created
 
@@ -248,6 +250,31 @@ def render_project_yaml(project: str, args: argparse.Namespace) -> str:
             "      dingtalk:",
             '        webhook: ""',
             '        secret: ""',
+            "    # 失败原因分析（可选）。口令放到 diagnosis.secrets.yaml 或环境变量，不要写进本文件。",
+            "    # diagnosis:",
+            "    #   backend:",
+            f"    #     source_dir: domain/{project}/backend",
+            '    #     branch: ""',
+            '    #     commit: ""',
+            "    #   ssh:",
+            '    #     host: ""',
+            "    #     port: 22",
+            '    #     user: ""',
+            "    #     auth: key",
+            '    #     key_path: ""',
+            f"    #     password_env: DIAG_{project}_SSH_PASSWORD",
+            f"    #     passphrase_env: DIAG_{project}_SSH_PASSPHRASE",
+            "    #   logs:",
+            "    #     dirs: []",
+            "    #     timezone: Asia/Shanghai",
+            "    #     window_seconds: 30",
+            "    #   db:",
+            "    #     enabled: false",
+            "    #     host: 127.0.0.1",
+            "    #     port: 3306",
+            "    #     user: readonly",
+            f"    #     password_env: DIAG_{project}_DB_PASSWORD",
+            '    #     database: ""',
             "",
         ]
     )
@@ -375,9 +402,9 @@ def main() -> int:
         print(f"  - {item}")
     print()
     print(
-        f"Next: put requirements in project/{project}/requirements/, "
-        f"API docs in project/{project}/apis/, then add YAML under "
-        f"domain/assets/api/{project}/api_info/ and write function/business/testCases."
+        f"Next: put requirements in domain/{project}/asset/requirements/, "
+        f"add API YAML under domain/{project}/asset/api/, "
+        f"then write business/api, business/api_biz, testCases."
     )
     return 0
 

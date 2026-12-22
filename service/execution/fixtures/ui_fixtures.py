@@ -11,7 +11,7 @@ from service.ui.elements_loader import preload_all_ui_elements
 
 @pytest.fixture(scope="session", autouse=True)
 def _preload_ui_elements() -> None:
-    """测试会话开始前预加载 domain/assets/ui 下全部页面元素 YAML。"""
+    """测试会话开始前预加载 domain/*/asset/ui 下全部页面元素 YAML。"""
     preload_all_ui_elements()
 
 

@@ -2,7 +2,7 @@
 
 规则：
 - ``{{generate_string(12)}}`` / ``{{generate_email}}`` → 调用 ``service.utils.random_generator`` 下同名方法（无参可省略 ``()``）
-- ``@{api.AITF.create_user()}`` / ``@{api.AITF.create_user}`` → 调用 ``domain.datafactory`` 下对应路径的方法（无参可省略 ``()``）
+- ``@{AITF.api.create_user()}`` / ``@{AITF.api.create_user}`` → 调用 ``domain.<项目>.datafactory`` 下对应路径的方法（无参可省略 ``()``）
 - ``${user}`` → 读取当前项目 ``global_var``（``service/config/*.yaml``）
 """
 
@@ -138,11 +138,12 @@ def _call_random(expr: str) -> Any:
 def _call_factory(expr: str) -> Any:
     path, args, kwargs = _parse_call(expr)
     parts = [p for p in path.split(".") if p]
-    if len(parts) < 2:
+    if len(parts) < 3:
         raise PlaceholderError(
-            f"造数占位符格式应为 @{{api.AITF.create_user()}}，收到: {expr}"
+            f"造数占位符格式应为 @{{AITF.api.create_user()}}，收到: {expr}"
         )
-    module_name = "domain.datafactory." + ".".join(parts[:-1])
+    # @{AITF.api.create_user} → domain.AITF.datafactory.api.create_user
+    module_name = f"domain.{parts[0]}.datafactory." + ".".join(parts[1:-1])
     func_name = parts[-1]
     try:
         module = importlib.import_module(module_name)

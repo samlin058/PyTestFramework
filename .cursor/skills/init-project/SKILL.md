@@ -74,34 +74,34 @@ python .cursor/skills/init-project/scripts/init_project.py \
 `<P>` = 项目名。只创建骨架，**不要**复制 AITF 业务接口/用例内容。
 
 ```text
-project/<P>/
-  requirements/.gitkeep         # 需求文件
-  apis/.gitkeep                 # 接口文件（文档/契约原稿等）
-domain/assets/api/<P>/
+domain/<P>/
   __init__.py
-  api_info/.gitkeep
-  function/__init__.py          # __all__ = []
-domain/assets/ui/<P>/
-  .gitkeep
-domain/business/api/<P>/
-  __init__.py                   # __all__ = []
-domain/business/ui/<P>/
-  __init__.py
-domain/datafactory/api/<P>/
-  __init__.py                   # __all__ = []
-domain/datafactory/db/<P>/
-  __init__.py                   # __all__ = []
-domain/datafactory/ui/<P>/
-  __init__.py
-testCases/api/<P>/
-  data/.gitkeep
-testCases/ui/<P>/
+  asset/                        # 仅存放资料，不生成 __init__.py
+    api/
+      .gitkeep                  # 接口 YAML 契约
+    ui/
+      .gitkeep
+    requirements/
+      .gitkeep                  # 需求文件
+  business/
+    __init__.py
+    api/__init__.py             # 单接口封装，__all__ = []
+    api_biz/__init__.py         # 场景编排，__all__ = []
+    ui/__init__.py
+  datafactory/
+    __init__.py
+    api/__init__.py             # __all__ = []
+    db/__init__.py              # __all__ = []
+    ui/__init__.py
+testCases/<P>/
+  api/.gitkeep
+  ui/.gitkeep
   data/.gitkeep
 service/config/{dev,test,prod}.yaml
   projects.<P>: ...             # 追加，不删改其他项目
 ```
 
-说明：`project/<P>/` 存放该项目的需求与接口资料；自动化骨架仍在 `domain/` / `testCases/`。
+说明：`asset/` 只放 `api`、`ui`、`requirements`；接口文档用 `asset/api/` 管理。自动化骨架仍在 `domain/` / `testCases/`。
 
 ## 配置写入模板
 
@@ -128,6 +128,9 @@ service/config/{dev,test,prod}.yaml
       dingtalk:
         webhook: ""
         secret: ""
+    # diagnosis: 可选，失败原因分析用。口令不要写进 yaml。
+    #   backend.source_dir 默认可放 domain/<P>/backend
+    #   ssh / logs / db 按需填写；密码用环境变量或 diagnosis.secrets.yaml
 ```
 
 注意 YAML 缩进：`projects` 下二级缩进 2 空格；`password` 等易被解析为数字的值用引号。
@@ -136,7 +139,7 @@ service/config/{dev,test,prod}.yaml
 
 1. 项目名与写入的配置摘要（API / UI / DB，密码可打码）
 2. 新建目录/文件列表
-3. 下一步建议（一句即可）：把需求放到 `project/<P>/requirements/`、接口资料放到 `project/<P>/apis/`，再在 `domain/assets/api/<P>/api_info/` 补接口 YAML 并写 `function` / `business` / 用例
+3. 下一步建议（一句即可）：把需求放到 `domain/<P>/asset/requirements/`，在 `domain/<P>/asset/api/` 补接口 YAML，并写 `business/api` 单接口封装、`business/api_biz` 场景与用例。若要分析失败原因，把部署分支的后端代码放到 `domain/<P>/backend/`，并补全 `projects.<P>.diagnosis`
 
 ## 禁止事项
 

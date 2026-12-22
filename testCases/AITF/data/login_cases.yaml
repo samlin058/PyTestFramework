@@ -1,0 +1,11 @@
+cases:
+  - name: ui_login_success
+    user:
+      username: admin
+      password: 123456
+    expect: "http://127.0.0.1:5173/"
+
+  - name: ui_login_success2
+    user: "@{AITF.api.create_user()}"
+    expect: "http://127.0.0.1:5173/"  
+

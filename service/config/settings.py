@@ -185,22 +185,52 @@ def get_project_config(project: str) -> dict[str, Any]:
     return merged
 
 
-def resolve_project_name(path: str | Path) -> str:
-    """从用例路径解析项目名，约定 testCases/<api|ui>/<project>/..."""
+_TESTCASES_RESERVED = {"conftest.py", "__pycache__", "__init__.py"}
+_TEST_LAYERS = {"api", "ui"}
+
+
+def _testcases_parts(path: str | Path) -> tuple[str, ...]:
     parts = Path(path).resolve().parts
     try:
         idx = parts.index("testCases")
     except ValueError as exc:
         raise ValueError(f"Path is not under testCases: {path}") from exc
-    if len(parts) <= idx + 2:
+    return parts[idx + 1 :]
+
+
+def resolve_project_name(path: str | Path) -> str:
+    """从用例或数据路径解析项目名，约定 testCases/<project>/..."""
+    rest = _testcases_parts(path)
+    if not rest:
         raise ValueError(
             f"Cannot resolve project from path {path}; "
-            f"expected testCases/<api|ui>/<project>/..."
+            f"expected testCases/<project>/..."
         )
-    layer = parts[idx + 1]
-    if layer not in {"api", "ui"}:
-        raise ValueError(f"Unexpected test layer {layer!r} in path {path}")
-    return parts[idx + 2]
+    project = rest[0]
+    if project in _TESTCASES_RESERVED or project.endswith(".py"):
+        raise ValueError(
+            f"Cannot resolve project from path {path}; "
+            f"expected testCases/<project>/..."
+        )
+    return project
+
+
+def resolve_test_layer(path: str | Path) -> str | None:
+    """从用例路径解析测试层（api / ui）；无法判断时返回 None。"""
+    try:
+        rest = _testcases_parts(path)
+    except ValueError:
+        return None
+    if len(rest) >= 2 and rest[1] in _TEST_LAYERS:
+        return rest[1]
+    return None
+
+
+def get_diagnosis_config(project: str) -> dict[str, Any]:
+    """按项目加载诊断配置，并解析本地密钥文件与环境变量中的口令。"""
+    from service.config.diagnosis import get_diagnosis_config as _load
+
+    return _load(project)
 
 
 def reload_config() -> dict[str, Any]:

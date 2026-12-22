@@ -17,3 +17,6 @@ reports/
 .DS_Store
 webdrivers/
 logs/
+.env
+service/config/diagnosis.secrets.yaml
+.cursor/skills/**/output/
