@@ -42,7 +42,7 @@ def _allure_layer_feature(request: pytest.FixtureRequest):
 
 
 @pytest.fixture(autouse=True)
-def open_ui_entry(request: pytest.FixtureRequest) -> None:
+def open_ui_entry(request: pytest.FixtureRequest) :
     """每个 UI 用例执行前自动打开该项目入口页（ui.base_url）。"""
     if resolve_test_layer(request.path) != "ui":
         yield
