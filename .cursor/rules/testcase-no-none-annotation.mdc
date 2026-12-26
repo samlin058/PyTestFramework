@@ -1,0 +1,28 @@
+---
+description: 在 testCases 目录下生成测试用例方法时，不要添加 -> None 返回类型注解
+alwaysApply: true
+---
+
+# testCases 测试用例方法签名
+
+在 `testCases/` 目录下生成、编写或补全 pytest 测试用例方法（`test_*`）时，函数签名末尾不要添加 `-> None`。
+
+## 范围
+- 仅约束 `testCases/` 下的测试用例方法
+- 参数类型注解可按需保留
+- 不影响 `domain/`、`service/` 等其他目录
+- 中文 Docstring 仍按全局注释规范编写；无返回值时 `Returns:` 可注明 `None`
+
+## 示例
+
+```python
+# ❌ BAD
+def test_benefit_result_query(http_client: HttpClient, case: dict) -> None:
+    """校验权益结果查询接口返回成功。"""
+    ...
+
+# ✅ GOOD
+def test_benefit_result_query(http_client: HttpClient, case: dict):
+    """校验权益结果查询接口返回成功。"""
+    ...
+```

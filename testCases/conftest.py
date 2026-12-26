@@ -21,7 +21,7 @@ pytest_plugins: list[str] = [
 ]
 
 
-def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+def pytest_collection_modifyitems(items: list[pytest.Item]) :
     """按路径自动打上 api / ui 标记：testCases/<project>/api|ui。"""
     for item in items:
         layer = resolve_test_layer(item.path)
@@ -32,7 +32,7 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 
 @pytest.fixture(autouse=True)
-def _allure_layer_feature(request: pytest.FixtureRequest) -> None:
+def _allure_layer_feature(request: pytest.FixtureRequest):
     """按路径自动打上 Allure Feature=API / UI。"""
     layer = resolve_test_layer(request.path)
     if layer == "api":
