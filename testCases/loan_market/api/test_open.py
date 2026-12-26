@@ -9,7 +9,7 @@ from service.data_driver import parametrize_data
 from service.http import HttpClient
 
 
-@allure.story("Open 权益结果查询")
+@allure.story("Open权益结果查询")
 @allure.title("校验权益结果查询接口的响应结构")
 @pytest.mark.parametrize("case", parametrize_data("open.yaml"), ids=lambda case: case["name"])
 def test_benefit_result_query(http_client: HttpClient, case: dict) -> None:
@@ -26,3 +26,11 @@ def test_benefit_result_query(http_client: HttpClient, case: dict) -> None:
         assert isinstance(body["message"], str), "message 应为字符串"
         assert isinstance(body["error"], str), "error 应为字符串"
         AssertUtils.equal(body["data"], case["assert"]["data"])
+
+@allure.title("撞库成功")
+def test_check_user_success(http_client: HttpClient) -> None:
+    pass
+
+@allure.title("撞库失败")
+def test_check_user_fail(http_client: HttpClient) -> None:
+    pass
