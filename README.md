@@ -84,7 +84,7 @@ testCases 可调用 Domain，也可直接使用 Service 的通用工具（断言
 |------|------|------|
 | `domain/<项目>/asset/api` | 接口契约 YAML | `api/LoginView.yaml` |
 | `domain/<项目>/business/api` | 单接口封装 | `api/login_view.py` |
-| `domain/<项目>/asset/ui` | 页面元素定位 | `AITF/asset/ui/login.yaml` |
+| `domain/<项目>/asset/ui` | 页面元素定位 | `FOO/asset/ui/login.yaml` |
 | `HttpClient.send` | 直传 method/url 发请求 | `client.send("POST", "/api/auth/login/", ...)` |
 | `domain/<项目>/business/api_biz` | 多接口串联 / 可选 DB 的场景编排（不含断言） | `create_user(...)` |
 | `domain/<项目>/datafactory` | 前置造数（单接口直调或复用 business） | `user_factory.create_user()` |
@@ -155,10 +155,10 @@ pytest -m ui
 pytest -m smoke
 
 # 指定文件或目录
-pytest testCases/AITF
-pytest testCases/AITF/api
-pytest testCases/AITF/api/test_user.py
-pytest testCases/AITF/ui/test_login_page.py
+pytest testCases/FOO
+pytest testCases/FOO/api
+pytest testCases/FOO/api/test_user.py
+pytest testCases/FOO/ui/test_login_page.py
 
 # 并行（需 pytest-xdist）
 pytest -n auto -m api
@@ -195,7 +195,7 @@ allure open reports/allure-report
 ```yaml
 diagnosis:
   backend:
-    source_dir: domain/loan_market/backend
+    source_dir: domain/FOO/backend
     branch: ""
     commit: ""
   ssh:
@@ -204,8 +204,8 @@ diagnosis:
     user: ""
     auth: key
     key_path: ""
-    password_env: DIAG_LOAN_MARKET_SSH_PASSWORD
-    passphrase_env: DIAG_LOAN_MARKET_SSH_PASSPHRASE
+    password_env: DIAG_FOO_SSH_PASSWORD
+    passphrase_env: DIAG_FOO_SSH_PASSPHRASE
   logs:
     dirs:
       - /var/log/app
@@ -217,7 +217,7 @@ diagnosis:
 
 ## 配置说明
 
-配置按「运行环境 × 项目」组织：先用 `ENV` 选择 `service/config/{ENV}.yaml`，再按用例路径中的项目名（如 `testCases/AITF/...` → `AITF`）加载 `projects.<项目>`，并与 `defaults` 深度合并。
+配置按「运行环境 × 项目」组织：先用 `ENV` 选择 `service/config/{ENV}.yaml`，再按用例路径中的项目名（如 `testCases/FOO/...` → `FOO`）加载 `projects.<项目>`，并与 `defaults` 深度合并。
 
 `service/config/test.yaml` 示例：
 
@@ -242,7 +242,7 @@ notify:
     webhook: ""
     secret: ""
 projects:
-  AITF:
+  FOO:
     api_base_url: http://127.0.0.1:8000/
     ui:
       base_url: http://127.0.0.1:5173/
@@ -252,7 +252,7 @@ projects:
       port: 3306
       user: root
       password: ""
-      database: aitf
+      database: foo
     global_var:                 # 项目级公共变量（数据文件可用 ${user} 引用）
       user: admin
       password: 123456
@@ -294,10 +294,10 @@ projects:
 可选环境变量：
 
 - `NOTIFY_WECOM_WEBHOOK` / `NOTIFY_DINGTALK_WEBHOOK` / `NOTIFY_DINGTALK_SECRET` → 覆盖全局通道
-- `NOTIFY_AITF_WECOM_WEBHOOK` / `NOTIFY_AITF_DINGTALK_WEBHOOK` 等 → 覆盖项目通道
+- `NOTIFY_FOO_WECOM_WEBHOOK` / `NOTIFY_FOO_DINGTALK_WEBHOOK` 等 → 覆盖项目通道
 - `NOTIFY_ENABLED` / `NOTIFY_REPORT_URL` / `NOTIFY_MENTION_ALL_ON_FAIL` → 通知总开关与公共项
 - `UI_HEADLESS` → 覆盖 `defaults.ui.headless`（`1` / `true` / `yes`）
-- `PROJECT=AITF` 时，下列变量只覆盖该项目；未指定 `PROJECT` 则覆盖配置中全部项目：
+- `PROJECT=FOO` 时，下列变量只覆盖该项目；未指定 `PROJECT` 则覆盖配置中全部项目：
   - `API_BASE_URL` → `api_base_url`
   - `UI_BASE_URL` → `ui.base_url`
   - `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` → `db.*`
@@ -312,7 +312,7 @@ projects:
 - `domain/<项目>/business/api/*.py`：按契约封装的单接口调用类，内部调用 `HttpClient.send`；路径参数用 `path_params` 替换 `{id}`
 
 ```python
-from domain.AITF.business.api import LoginView
+from domain.FOO.business.api import LoginView
 
 resp = LoginView().post(account=account, password=password)
 # ApiResponse 行为像 dict：resp["token"]；同时有 resp.status_code / resp.body
@@ -337,7 +337,7 @@ resp = http_client.send(
 `domain/<项目>/business/api_biz/*_biz.py` 只写多接口串联 / 可选 DB 的场景，供工厂与用例复用，**不做断言**。
 
 ```python
-from domain.AITF.business.api import LoginView, UserViewSet
+from domain.FOO.business.api import LoginView, UserViewSet
 
 def create_user(account: str, username: str, email: str, password: str):
     token = LoginView().post(account="admin", password="123456")["token"]
@@ -352,7 +352,7 @@ def create_user(account: str, username: str, email: str, password: str):
 数据文件：放在同项目 `data/` 下（如 `data/user.yaml`），`parametrize_data` 只需传文件名。
 
 ```python
-from domain.AITF.business.api_biz.user_biz import create_user
+from domain.FOO.business.api_biz.user_biz import create_user
 from service.assert_utils import AssertUtils
 from service.data_driver import parametrize_data
 
@@ -373,7 +373,7 @@ def test_user_add(case):
 | `http_client` | function | 按项目缓存的 `HttpClient` |
 | `env_config` | session | 当前环境完整配置 |
 | `db` | function | 按项目的 `DatabaseClient`（未启用时为 no-op） |
-| `user_factory` | function | AITF 造数模块（`create_user` / `get_admin_token`） |
+| `user_factory` | function | 当前项目的造数模块（`domain.<项目>.datafactory.api.user_factory`） |
 
 ## 编写 UI 用例
 
@@ -396,13 +396,13 @@ def test_user_add(case):
 `domain/<项目>/business/ui/login_biz.py` 用 `UiBizBase` + `UiPage` 封装页面操作流程，不做断言。支持双模式：
 
 - **pytest 注入**：`LoginBiz(page)`，有头/无头由 `defaults.ui.headless` 决定
-- **独立运行**：`LoginBiz(project="AITF")`，自启 `UiSession`（固定有头）；结束调用 `biz.close()`
+- **独立运行**：`LoginBiz(project="FOO")`，自启 `UiSession`（固定有头）；结束调用 `biz.close()`
 
 ```python
-from domain.AITF.business.ui.login_biz import LoginBiz
+from domain.FOO.business.ui.login_biz import LoginBiz
 
 # 不经 pytest（调试）
-biz = LoginBiz(project="AITF")
+biz = LoginBiz(project="FOO")
 try:
     biz.login("admin", "123456")
 finally:
@@ -414,7 +414,7 @@ finally:
 `testCases/conftest.py` 会自动：为 UI 用例打 `ui` 标记、Allure Feature=`UI`，并在每条 UI 用例前 `page.goto(ui_base_url)`。
 
 ```python
-from domain.AITF.business.ui.login_biz import LoginBiz
+from domain.FOO.business.ui.login_biz import LoginBiz
 from service.assert_utils import AssertUtils
 from service.data_driver import parametrize_data
 
@@ -427,7 +427,7 @@ def test_login_page(page, case):
         AssertUtils.equal(page.url, case["expect"])
 ```
 
-数据文件放在项目 `data/`（如 `testCases/AITF/data/login_cases.yaml`）。
+数据文件放在项目 `data/`（如 `testCases/FOO/data/login_cases.yaml`）。
 
 内置 UI fixture：
 
@@ -448,19 +448,19 @@ def test_login_page(page, case):
 - `.json`：同上
 - `.xlsx` / `.xls`：首行为表头，返回 `list[dict]`
 
-路径约定：只传文件名时，自动加载**当前项目** `data/<文件名>`（如 `testCases/AITF/data/user.yaml`、`testCases/AITF/data/login_cases.yaml`）。仍兼容绝对路径，以及相对项目根 / `testCases/` 的路径。
+路径约定：只传文件名时，自动加载**当前项目** `data/<文件名>`（如 `testCases/FOO/data/user.yaml`、`testCases/FOO/data/login_cases.yaml`）。仍兼容绝对路径，以及相对项目根 / `testCases/` 的路径。
 
 加载后自动解析占位符（`service/data_driver/placeholder.py`）：
 
 | 写法 | 含义 | 示例 |
 |------|------|------|
 | `{{name}}` / `{{name(...)}}` | 调用 `service.utils.random_generator` 同名方法（无参可省略 `()`） | `{{generate_email}}`、`{{generate_string(prefix='user_')}}` |
-| `@{path}` / `@{path()}` | 调用 `domain.<项目>.datafactory` 下对应路径方法 | `@{AITF.api.create_user}` |
+| `@{path}` / `@{path()}` | 调用 `domain.<项目>.datafactory` 下对应路径方法 | `@{FOO.api.create_user}` |
 | `${key}` | 读取当前项目 `global_var` | `${user}` |
 
 常用随机方法：`generate_string`、`generate_email`、`generate_chinese_name`、`generate_english_name`、`generate_phone`、`generate_id_card`、`generate_integer`、`generate_date`、`generate_today`、`generate_timestamp`。
 
-YAML 示例（见 `testCases/AITF/data/user.yaml`）：
+YAML 示例（见 `testCases/FOO/data/user.yaml`）：
 
 ```yaml
 cases:
@@ -478,12 +478,12 @@ cases:
 API 造数放在 `domain/<项目>/datafactory/api/`；DB 造数放在 `domain/<项目>/datafactory/db/`。简单造数可直调 `domain/<项目>/business/api`；复杂前置优先复用 `domain/<项目>/business/api_biz`。
 
 ```python
-# fixture user_factory 返回 domain.AITF.datafactory.api.user_factory 模块
+# fixture user_factory 返回当前项目 domain.<项目>.datafactory.api.user_factory 模块
 token = user_factory.get_admin_token()
 body = user_factory.create_user()  # 内部复用 business.create_user + 随机账号
 
 # DB 造数（需 projects.<项目>.db.enabled=true）
-from domain.AITF.datafactory.db.user_db_factory import UserDbFactory
+from domain.FOO.datafactory.db.user_db_factory import UserDbFactory
 
 db_factory = UserDbFactory(db)
 db_factory.insert_user(name="db_user", email="a@b.com")
@@ -536,13 +536,13 @@ notify:
     secret: "SECxxx"
 
 projects:
-  AITF:
+  FOO:
     notify:                         # 与全局 deep merge；可只改其中一个通道
       wecom:
-        webhook: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=aitf"
+        webhook: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=foo"
       dingtalk:
-        webhook: "https://oapi.dingtalk.com/robot/send?access_token=aitf"
-        secret: "SECaitf"
+        webhook: "https://oapi.dingtalk.com/robot/send?access_token=foo"
+        secret: "SECfoo"
   OtherApp:
     notify:
       wecom:
@@ -550,9 +550,9 @@ projects:
 ```
 
 ```bash
-set NOTIFY_AITF_WECOM_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=aitf
-set NOTIFY_AITF_DINGTALK_WEBHOOK=https://oapi.dingtalk.com/robot/send?access_token=aitf
-set NOTIFY_AITF_DINGTALK_SECRET=SECaitf
+set NOTIFY_FOO_WECOM_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=foo
+set NOTIFY_FOO_DINGTALK_WEBHOOK=https://oapi.dingtalk.com/robot/send?access_token=foo
+set NOTIFY_FOO_DINGTALK_SECRET=SECfoo
 
 pytest -m api
 ```
@@ -586,12 +586,10 @@ pytest -m api
 
 保持用例薄、场景可复用、接口封装与编排分离，便于多项目并行维护。
 
-## 示例工程说明
+## 当前仓库说明
 
-仓库内置 **AITF** 示例：
+`main` 分支只保留框架骨架：`service/`、公共 fixtures / hooks、配置模板与初始化脚本。`service/config/{dev,test,prod}.yaml` 中的 `projects` 为空，仓库内不含业务项目目录。
 
-- **配置**：`service/config/test.yaml` 默认指向本地 API（`http://127.0.0.1:8000/`）与 UI（`http://127.0.0.1:5173/`）
-- **契约 / 封装**：`domain/AITF/asset/api/` + `business/api/`（如 `LoginView`、`UserViewSet`）
-- **API 用例**：`testCases/AITF/api/test_user.py` + `testCases/AITF/data/user.yaml`（含占位符造数）
-- **场景 / 造数**：`domain/AITF/business/api_biz/user_biz.py`、`domain/AITF/datafactory/api/user_factory.py`、`domain/AITF/datafactory/db/user_db_factory.py`
-- **UI**：`domain/AITF/asset/ui/login.yaml` + `LoginBiz` + `test_login_page.py` + `data/login_cases.yaml`；需本地 UI 服务可用
+新增项目时，可对话执行「初始化项目」，或按上一节步骤手工创建 `domain/<项目>/`、`testCases/<项目>/` 与 `projects.<项目>` 配置。文档中的 `FOO` 仅为占位项目名。
+
+此前带业务用例的完整版本保存在 `with-projects` 分支。

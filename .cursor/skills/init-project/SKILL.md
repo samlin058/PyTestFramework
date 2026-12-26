@@ -71,7 +71,7 @@ python .cursor/skills/init-project/scripts/init_project.py \
 
 ## 输出目录约定
 
-`<P>` = 项目名。只创建骨架，**不要**复制 AITF 业务接口/用例内容。
+`<P>` = 项目名。只创建骨架，**不要**复制已有项目的业务接口/用例内容。
 
 ```text
 domain/<P>/
@@ -143,7 +143,7 @@ service/config/{dev,test,prod}.yaml
 
 ## 禁止事项
 
-- 不要改动其他项目（如 AITF）的业务代码
+- 不要改动其他项目的业务代码
 - 不要删除已有 `projects` 项
 - 不要把真实密钥写进 skill 文档示例以外的新文件（配置 yaml 除外，那是用户明确提供的项目配置）
-- 不要生成完整业务用例或抄 AITF 的 LoginView/UserViewSet 等真实接口
+- 不要生成完整业务用例或抄已有项目的真实接口

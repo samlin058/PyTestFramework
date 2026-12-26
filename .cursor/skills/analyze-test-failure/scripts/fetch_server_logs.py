@@ -3,7 +3,7 @@
 
 Usage (from repo root)::
 
-    python .cursor/skills/analyze-test-failure/scripts/fetch_server_logs.py --project AITF --run-id latest --case "testCases/AITF/api/test_user.py::test_user_add[case0]"
+    python .cursor/skills/analyze-test-failure/scripts/fetch_server_logs.py --project FOO --run-id latest --case "testCases/FOO/api/test_user.py::test_user_add[case0]"
 """
 
 from __future__ import annotations

@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 1. 读取用户指定的文档。默认每份文档生成一个 `.py` 模块，每个接口对应一个独立方法；指定了接口时只生成选中的部分。用户只要预览时不写文件。
 2. 从 `domain/<项目>/...` 提取项目名，保留大小写。外部附件可用用户指定的项目或文档中明确且唯一匹配的项目。项目不明、目录不存在或指定项目与路径冲突时先确认，不用当前打开的文件或默认环境猜测。
-3. 目标固定为 `domain/<项目>/business/api/<模块名>.py`。读取该目录的 `__init__.py`、相邻封装和 `service/http/client.py`，确认类结构、导出习惯和 `HttpClient.send` 签名。空项目可参考 `domain/AITF/business/api/user_view_set.py`，不能照搬项目名或示例值。
+3. 目标固定为 `domain/<项目>/business/api/<模块名>.py`。读取该目录的 `__init__.py`、相邻封装和 `service/http/client.py`，确认类结构、导出习惯和 `HttpClient.send` 签名。空项目可参考已有项目的 `business/api` 封装写法，不能照搬项目名或示例值。
 
 ## 2. 提取接口契约
 
@@ -53,6 +53,6 @@ disable-model-invocation: true
 
 ## 调用示例
 
-- `/generate-api-functions @domain/loan_market/asset/api/H5借款流程api.json 只生成 GET /agreement/list，函数名 query_agreements` → `domain/loan_market/business/api/H5借款流程api.py` 中的 `query_agreements`，`X-Login-Uid` 作为请求头，`productCode` 作为查询参数。
-- `/generate-api-functions @domain/loan_market/asset/api/查询订单.docx` → 若仅有一个接口且没有指定函数名，生成 `domain/loan_market/business/api/查询订单.py`，方法名 `查询订单`。
-- `/generate-api-functions @orders.pdf 项目 loan_market` → 若文档含两个未命名接口 `GET /orders/{id}` 和 `POST /orders`，生成 `orders.py`，方法名为 `orders_get_orders_by_id` 和 `orders_post_orders`。
+- `/generate-api-functions @domain/FOO/asset/api/H5借款流程api.json 只生成 GET /agreement/list，函数名 query_agreements` → `domain/FOO/business/api/H5借款流程api.py` 中的 `query_agreements`，`X-Login-Uid` 作为请求头，`productCode` 作为查询参数。
+- `/generate-api-functions @domain/FOO/asset/api/查询订单.docx` → 若仅有一个接口且没有指定函数名，生成 `domain/FOO/business/api/查询订单.py`，方法名 `查询订单`。
+- `/generate-api-functions @orders.pdf 项目 FOO` → 若文档含两个未命名接口 `GET /orders/{id}` 和 `POST /orders`，生成 `orders.py`，方法名为 `orders_get_orders_by_id` 和 `orders_post_orders`。

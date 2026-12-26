@@ -5,7 +5,7 @@ pipeline {
     string(
       name: 'API_BASE_URL',
       // Jenkins 在容器内时，127.0.0.1 指向容器自己；Docker Desktop 用 host.docker.internal 访问宿主机
-      defaultValue: 'http://host.docker.internal:8005/',
+      defaultValue: 'http://host.docker.internal:8000/',
       description: '被测 API 地址（容器内勿用 127.0.0.1；与 test.yaml 默认端口一致）'
     )
     string(
@@ -16,7 +16,7 @@ pipeline {
     string(name: 'DB_PORT', defaultValue: '3306', description: 'MySQL 端口')
     string(name: 'DB_USER', defaultValue: 'root', description: 'MySQL 用户')
     password(name: 'DB_PASSWORD', defaultValue: '123456', description: 'MySQL 密码')
-    string(name: 'DB_NAME', defaultValue: 'aitf', description: 'MySQL 库名')
+    string(name: 'DB_NAME', defaultValue: '', description: 'MySQL 库名')
   }
 
   environment {

@@ -3,7 +3,7 @@
 
 Usage (from repo root)::
 
-    python .cursor/skills/analyze-test-failure/scripts/query_db.py --project AITF --sql "SELECT 1"
+    python .cursor/skills/analyze-test-failure/scripts/query_db.py --project FOO --sql "SELECT 1"
 """
 
 from __future__ import annotations

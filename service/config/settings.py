@@ -54,7 +54,7 @@ def _apply_notify_env(notify: dict[str, Any], *, prefix: str = "NOTIFY") -> None
 
         NOTIFY_WECOM_WEBHOOK
         NOTIFY_DINGTALK_WEBHOOK / NOTIFY_DINGTALK_SECRET
-        NOTIFY_AITF_WECOM_WEBHOOK / NOTIFY_AITF_DINGTALK_WEBHOOK
+        NOTIFY_FOO_WECOM_WEBHOOK / NOTIFY_FOO_DINGTALK_WEBHOOK
 
     Legacy flat keys (``NOTIFY_WEBHOOK`` + ``NOTIFY_PROVIDER``) still work.
     """
@@ -143,7 +143,7 @@ def _apply_env_overrides(cfg: dict[str, Any]) -> dict[str, Any]:
         project_cfg = projects.setdefault(name, {})
         _apply_project_env_overrides(project_cfg)
         if target and target == name:
-            # PROJECT=AITF 时，全局 NOTIFY_* 同时落到该项目（可被 NOTIFY_AITF_* 再覆盖）
+            # PROJECT=FOO 时，全局 NOTIFY_* 同时落到该项目（可被 NOTIFY_FOO_* 再覆盖）
             _apply_notify_env(project_cfg.setdefault("notify", {}), prefix="NOTIFY")
 
     # 任意项目均可使用 NOTIFY_<PROJECT>_WEBHOOK 等覆盖

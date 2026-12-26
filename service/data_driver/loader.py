@@ -157,10 +157,23 @@ def parametrize_data(path: str | Path, key: str | None = "cases") -> list[Any]:
 
     加载后自动解析占位符：
     - ``{{generate_string(12)}}`` / ``{{generate_email}}`` → ``service.utils.random_generator``（无参可省略 ``()``）
-    - ``@{AITF.api.create_user()}`` → ``domain.<项目>.datafactory``（无参可省略 ``()``）
+    - ``@{FOO.api.create_user()}`` → ``domain.<项目>.datafactory``（无参可省略 ``()``）
     - ``${user}`` → 项目 ``global_var``
 
     推荐只传文件名（如 ``user.yaml``），自动从当前项目 ``data/`` 目录加载。
+
+    Args:
+        path: 数据文件路径或文件名。只传文件名时，从当前项目 ``data/`` 目录加载。
+        key: YAML/JSON 中用例列表的键名，默认 ``cases``。传入 ``None`` 时返回整份文档。
+
+    Returns:
+        list[Any]: 解析占位符后的用例数据列表。
+
+    Raises:
+        FileNotFoundError: 数据文件不存在时抛出。
+        ValueError: 文件后缀不受支持时抛出。
+        TypeError: 指定 key 对应的值不是列表时抛出。
+        KeyError: 指定 key 在文档中不存在时抛出。
     """
     file_path = _resolve(path)
     if not file_path.exists():

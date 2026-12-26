@@ -1,6 +1,0 @@
-# scanned from http://127.0.0.1:5173/login
-账号输入框: "#account"
-密码输入框: "#password"
-密码显示按钮: "[aria-label='Show']"
-登录按钮: "button[type='submit']"
-提示消息: ".ant-message"

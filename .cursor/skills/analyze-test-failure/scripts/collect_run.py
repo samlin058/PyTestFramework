@@ -4,7 +4,7 @@
 Usage (from repo root)::
 
     python .cursor/skills/analyze-test-failure/scripts/collect_run.py
-    python .cursor/skills/analyze-test-failure/scripts/collect_run.py --run-id latest --project AITF
+    python .cursor/skills/analyze-test-failure/scripts/collect_run.py --run-id latest --project FOO
 """
 
 from __future__ import annotations

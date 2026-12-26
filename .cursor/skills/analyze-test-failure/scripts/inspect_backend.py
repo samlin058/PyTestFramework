@@ -3,7 +3,7 @@
 
 Usage (from repo root)::
 
-    python .cursor/skills/analyze-test-failure/scripts/inspect_backend.py --project loan_market --keyword /api/open
+    python .cursor/skills/analyze-test-failure/scripts/inspect_backend.py --project FOO --keyword /api/open
 """
 
 from __future__ import annotations

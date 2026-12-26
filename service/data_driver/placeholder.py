@@ -2,7 +2,7 @@
 
 规则：
 - ``{{generate_string(12)}}`` / ``{{generate_email}}`` → 调用 ``service.utils.random_generator`` 下同名方法（无参可省略 ``()``）
-- ``@{AITF.api.create_user()}`` / ``@{AITF.api.create_user}`` → 调用 ``domain.<项目>.datafactory`` 下对应路径的方法（无参可省略 ``()``）
+- ``@{FOO.api.create_user()}`` / ``@{FOO.api.create_user}`` → 调用 ``domain.<项目>.datafactory`` 下对应路径的方法（无参可省略 ``()``）
 - ``${user}`` → 读取当前项目 ``global_var``（``service/config/*.yaml``）
 """
 
@@ -136,13 +136,24 @@ def _call_random(expr: str) -> Any:
 
 
 def _call_factory(expr: str) -> Any:
+    """调用造数占位符指定的工厂方法。
+
+    Args:
+        expr: 形如 ``FOO.api.create_user()`` 的造数路径与参数；无参时可省略 ``()``。
+
+    Returns:
+        Any: 造数方法的返回值。
+
+    Raises:
+        PlaceholderError: 路径格式错误、模块无法导入或目标不可调用时抛出。
+    """
     path, args, kwargs = _parse_call(expr)
     parts = [p for p in path.split(".") if p]
     if len(parts) < 3:
         raise PlaceholderError(
-            f"造数占位符格式应为 @{{AITF.api.create_user()}}，收到: {expr}"
+            f"造数占位符格式应为 @{{FOO.api.create_user()}}，收到: {expr}"
         )
-    # @{AITF.api.create_user} → domain.AITF.datafactory.api.create_user
+    # @{FOO.api.create_user} → domain.FOO.datafactory.api.create_user
     module_name = f"domain.{parts[0]}.datafactory." + ".".join(parts[1:-1])
     func_name = parts[-1]
     try:
