@@ -1,0 +1,98 @@
+cases:
+  - name: "有效最小金额+最小期数进行试算：试算成功"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 1
+      status_code: 200
+      data: null
+
+  - name: "有效最大金额+最大期数进行试算：试算成功"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 1
+      status_code: 200
+      data: null
+
+  - name: "有效金额+期数进行试算：试算成功"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 1
+      status_code: 200
+      data: null
+
+  - name: "金额小于最低金额，期数正常：试算失败"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 1
+      status_code: 200
+      data: null
+
+  - name: "金额大于上限金额，期数正常：试算失败"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 1
+      status_code: 200
+      data: null
+
+  - name: "金额不是100的倍数，期数正常：试算失败"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 2
+      status_code: 200
+      data: null
+
+  - name: "金额为负数，期数正常：试算失败"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 2
+      status_code: 200
+      data: null
+
+  - name: "金额为0，期数正常：试算失败"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      exp: 3
+      status_code: 200
+      data: null
+
+  - name: "金额正常，期数为非可选值范围内：试算失败"
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null

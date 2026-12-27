@@ -36,9 +36,9 @@ def _allure_layer_feature(request: pytest.FixtureRequest):
     """按路径自动打上 Allure Feature=API / UI。"""
     layer = resolve_test_layer(request.path)
     if layer == "api":
-        allure.dynamic.feature("API")
+        allure.dynamic.epic("API")
     elif layer == "ui":
-        allure.dynamic.feature("UI")
+        allure.dynamic.epic("UI")
 
 
 @pytest.fixture(autouse=True)

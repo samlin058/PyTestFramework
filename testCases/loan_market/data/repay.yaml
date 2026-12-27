@@ -1,0 +1,88 @@
+cases:
+  - name: "还款计划未逾期——还款第一期"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
+
+  - name: "还款计划已还第一期且未逾期——正常还款第二期"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
+
+  - name: "还款计划未逾期——提前结清全部"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
+
+  - name: "还款计划第一期逾期——还款第一期"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
+
+  - name: "还款计划第一期逾期——部分还款"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
+
+  - name: "还款计划逾期二期——还款2期"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
+
+  - name: "还款计划全部逾期——结清还款"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
+
+  - name: "用户还款失败"
+    # 使用 OpenAPI 文档中的测试渠道、订单和签名示例。
+    request:
+      channelCode: FENQILE
+      data: '{"loanOrderNo":"CREDIT1763022265298C0UBDUNRU"}'
+      encryptAesKey: "1"
+      sign: "1"
+    assert:
+      status_code: 200
+      data: null
